@@ -90,6 +90,7 @@
 - Registra il **log completo** delle azioni (serve per la lettura finale dei messaggi, la ripresa dopo un crash e il debug).
 
 ### 3.3 Client TV (`client-tv`)
+- *(Fase 3, passo 2 — 24/11/2026)* Svelte 5 + Vite, compilato per ES2017 (browser datati), servito dal server su `/tv/`. Stile "Sala del consiglio" (D-081). Logica pura in `src/lib/logica.ts`; i momenti di scena (D-081) seguono l'orario del server (`timer.scenaFino`). Anteprime per lo sviluppo: `corepack pnpm anteprime`, poi `/tv/?anteprima=N`.
 - Pagina web a schermo intero, ottimizzata per la distanza (caratteri grandi, alto contrasto).
 - Solo visualizzazione: nessuna interazione obbligatoria, salvo un tocco iniziale per sbloccare l'audio.
 - Animazioni per i momenti di scena (rivelazioni una alla volta, corsa di mercato).

@@ -8,6 +8,7 @@
     "./schemi.json": "./schemi.json",
     "./frasi.json": "./frasi.json",
     "./segreti.json": "./segreti.json",
-    "./obiettivi.json": "./obiettivi.json"
+    "./obiettivi.json": "./obiettivi.json",
+    "./testi-tv.json": "./testi-tv.json"
   }
 }

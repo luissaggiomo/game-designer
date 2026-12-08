@@ -243,3 +243,46 @@ describe("riservatezza di ciò che riceve ogni dispositivo (regola 3)", () => {
     }
   }, 120_000);
 });
+
+describe("momenti di scena (D-081)", () => {
+  it("le tre proposte presentate una alla volta spostano l'inizio del Rapporto; i bot aspettano", () => {
+    const { stanza, orologio } = nuova(3);
+    conBot(stanza, 4);
+    stanza.comando(TV, { tipo: "AVVIA" });
+    stanza.comando(TV, { tipo: "AVANTI" }); // → Rapporto con l'ordine del giorno
+    expect(stanza.fase).toBe("RAPPORTO");
+    const t = stanza.statoPer(TV).info.timer;
+    const scena = 3 * config.scena.secondiPerProposta * 1000;
+    expect(t.scenaFino).toBe(orologio.ora() + scena);
+    expect(t.scadenza).toBe(orologio.ora() + scena + config.secondiPerFase.RAPPORTO! * 1000);
+    // Durante la scena nessun bot agisce (nessun messaggio, nessun inoltro).
+    const prima = JSON.stringify(stanza.statoPer(TV).vista);
+    orologio.avanza(scena - 1);
+    expect(JSON.stringify(stanza.statoPer(TV).vista)).toBe(prima);
+    orologio.avanza(1);
+    expect(stanza.statoPer(TV).info.timer.scenaFino).toBeNull();
+  });
+
+  it("la pausa conserva anche il tempo di scena rimasto", () => {
+    const { stanza, orologio } = nuova(3);
+    conBot(stanza, 4);
+    stanza.comando(TV, { tipo: "AVVIA" });
+    stanza.comando(TV, { tipo: "AVANTI" });
+    orologio.avanza(1000);
+    stanza.comando(TV, { tipo: "PAUSA" });
+    const scena = 3 * config.scena.secondiPerProposta * 1000;
+    expect(stanza.statoPer(TV).info.timer.scenaRimanenteMs).toBe(scena - 1000);
+    orologio.avanza(60_000);
+    stanza.comando(TV, { tipo: "RIPRENDI" });
+    expect(stanza.statoPer(TV).info.timer.scenaFino).toBe(orologio.ora() + scena - 1000);
+  });
+
+  it("i nomi del finale rivelati uno alla volta: la durata dipende da quanti sono", async () => {
+    const { secondiDiScena } = await import("../src/scena.js");
+    const nomine = [{ da: "a", bersaglio: "b" }, { da: "b", bersaglio: "a" }, { da: "c", bersaglio: "a" }];
+    expect(secondiDiScena([{ tipo: "RIVELAZIONE_NOMINE", nomine, causa: "" }], config.scena)).toBe(3 * config.scena.secondiPerNome);
+    expect(secondiDiScena([{ tipo: "VOTO_PACCHETTO_CHIUSO", voti: {}, causa: "" }], config.scena)).toBe(config.scena.secondiVotiRivelati);
+    // Gli eventi riservati non sono scena (non si vedono in TV).
+    expect(secondiDiScena([{ tipo: "RIVELAZIONE_NOMINE", nomine, causa: "", riservatoA: ["a"] }], config.scena)).toBe(0);
+  });
+});

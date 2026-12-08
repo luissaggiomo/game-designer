@@ -123,7 +123,10 @@ describe("server in rete", () => {
 
   it("le pagine TV e telefono si aprono", async () => {
     const url = await avvia(1, 1);
-    expect((await fetch(`${url}/tv`)).status).toBe(200);
+    const tv = await fetch(`${url}/tv/`);
+    expect(tv.status).toBe(200);
+    expect(await tv.text()).toContain('<div id="app">');
+    expect((await fetch(`${url}/tv/../package.json`)).status).toBe(404);
     expect((await fetch(`${url}/p/ABCD`)).status).toBe(200);
     expect(await (await fetch(`${url}/info`)).json()).toEqual({ indirizzo: "http://prova" });
   });

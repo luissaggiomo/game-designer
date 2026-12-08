@@ -103,7 +103,20 @@
     "secondiRitardoBot": [2, 8],
     "oreScadenzaStanza": 6,
     "lunghezzaCodice": 4,
-    "caratteriNome": 20
+    "caratteriNome": 20,
+    "scena": {
+      "secondiPerProposta": 3,
+      "secondiVotiRivelati": 6,
+      "secondiPerNome": 2
+    }
   },
-  "_server": "Server del prototipo (D-066, D-067, D-080). 'secondiPerFase': durata di ogni fase; null = la fase va avanti solo con «Avanti» (Punteggio, Lettura dei messaggi). La scelta dell'obiettivo usa 'obiettivi.secondiPerLaScelta'. Le fasi con un'azione per tutti si chiudono 'secondiChiusuraAnticipata' dopo che l'ultimo ha agito. 'secondiRitardoBot': i bot agiscono dopo un ritardo casuale tra questi due valori, per sembrare persone. 'oreScadenzaStanza': una stanza ferma da tanto viene cancellata. 'lunghezzaCodice': caratteri del codice stanza (senza O/0, I/1). ⚖️ da tarare nelle prove."
+  "_server": "Server del prototipo (D-066, D-067, D-080). 'secondiPerFase': durata di ogni fase; null = la fase va avanti solo con «Avanti» (Punteggio, Lettura dei messaggi). La scelta dell'obiettivo usa 'obiettivi.secondiPerLaScelta'. Le fasi con un'azione per tutti si chiudono 'secondiChiusuraAnticipata' dopo che l'ultimo ha agito. 'secondiRitardoBot': i bot agiscono dopo un ritardo casuale tra questi due valori, per sembrare persone. 'oreScadenzaStanza': una stanza ferma da tanto viene cancellata. 'lunghezzaCodice': caratteri del codice stanza (senza O/0, I/1). 'scena' (D-081): durata dei momenti in cui la TV rivela qualcosa; nel frattempo il timer della fase successiva non parte e i bot aspettano — le tre proposte una alla volta ('secondiPerProposta' ciascuna), i voti palesi e le risposte alla domanda ('secondiVotiRivelati'), i nomi del finale uno alla volta ('secondiPerNome' ciascuno). ⚖️ da tarare nelle prove.",
+  "tv": {
+    "secondiPerPagina": 7,
+    "righePerPagina": 3,
+    "messaggiPerPagina": 4,
+    "secondiAvvisoTimer": 10,
+    "secondiNascondiComandi": 5
+  },
+  "_tv": "Schermata TV (D-081). Gli elenchi lunghi (risultati, informazioni che girano, punteggi, messaggi) si mostrano a pagine che cambiano da sole ogni 'secondiPerPagina': 'righePerPagina' righe (STANDARD-GRAFICO §1: poche righe per volta), 'messaggiPerPagina' nella lettura finale. Negli ultimi 'secondiAvvisoTimer' il timer si evidenzia. I pulsanti dei comandi sulla TV spariscono dopo 'secondiNascondiComandi' senza muovere il mouse."
 }

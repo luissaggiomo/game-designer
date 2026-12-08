@@ -34,7 +34,7 @@ Legenda: ⬜ da fare · 🔄 in corso · ✅ fatto · ⏸️ sospeso
 ## Fase 3 · Prototipo locale giocabile
 - ✅ Bot, timer e prove in locale decisi (D-065…D-067); poteri speciali rinviati (D-064)
 - ✅ Passo 1 · Server sul PC di Luis (D-067, D-080): stanza con codice e QR, viste filtrate, riconnessione, timer con Pausa/Avanti (D-066), bot (D-065), prova automatica di una partita con soli bot — codice e test fatti (23/11/2026), prova di Luis superata (24/11/2026)
-- ⬜ Passo 2 · Schermata TV (Svelte, D-004)
+- 🔄 Passo 2 · Schermata TV (Svelte, D-004, D-081): codice, test e foto di controllo fatti (24/11/2026), **manca la prova di Luis** (TEST-MANUALI.md, sezione Passo 2)
 - ⬜ Passo 3 · Schermata telefono
 - ⬜ Passo 4 · Prove di Luis contro i bot, con TEST-MANUALI.md
 - ⬜ Passo 5 · Prima partita in casa: prima hosting e HTTPS (DG-006) e prova di compatibilità su smart TV, chiavetta, iPhone, Android (D-004)

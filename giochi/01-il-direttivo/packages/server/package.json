@@ -14,5 +14,10 @@
   "devDependencies": {
     "@types/qrcode": "^1.5.6",
     "socket.io-client": "^4.8.4"
+  },
+  "exports": {
+    "./stanza": "./src/stanza.ts",
+    "./config": "./src/config.ts",
+    "./scena": "./src/scena.ts"
   }
 }

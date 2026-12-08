@@ -1,0 +1,109 @@
+{
+  "_nota": "Testi della schermata TV (STANDARD-GRAFICO §4: tutti i testi nei file di contenuto). {x} = valore inserito dal gioco. Le frasi degli eventi (cause) arrivano dal motore.",
+  "titolo": "Il Direttivo",
+  "sottotitolo": "Consiglio di amministrazione",
+  "collegamento": "Collegamento al server…",
+  "collegamentoPerso": "Collegamento perso: riprovo…",
+  "attesa": {
+    "codice": "Codice della stanza",
+    "inquadra": "Inquadra il QR col telefono, oppure apri",
+    "giocatori": "Al tavolo ({n} su {max})",
+    "nessuno": "Nessuno, per ora. Il primo telefono che entra guida la partita.",
+    "minimo": "Servono almeno {min} giocatori per cominciare",
+    "pronti": "Si può cominciare"
+  },
+  "comandi": {
+    "aggiungiBot": "+ Bot",
+    "togliBot": "− Bot",
+    "botSpie": "I bot possono essere spie",
+    "avvia": "Avvia la partita",
+    "pausa": "Pausa",
+    "riprendi": "Riprendi",
+    "avanti": "Avanti ▶",
+    "nuovaStanza": "Nuova stanza"
+  },
+  "timer": {
+    "pausa": "PAUSA",
+    "soloAvanti": "Quando siete pronti: «Avanti»",
+    "guardaQui": "Guardate qui"
+  },
+  "mercato": {
+    "titolo": "Corsa di mercato",
+    "azienda": "La nostra azienda",
+    "cassa": "Cassa",
+    "nascosto": "Numeri nascosti fino al punteggio"
+  },
+  "giocatori": {
+    "titolo": "Il direttivo",
+    "licenziato": "licenziato",
+    "scollegato": "scollegato",
+    "fatto": "✔",
+    "daFare": "…"
+  },
+  "avvisoSpia": {
+    "una": "ATTENZIONE: una spia potrebbe essersi infiltrata tra voi!",
+    "piu": "ATTENZIONE: potrebbero esserci spie tra voi!"
+  },
+  "fasi": {
+    "SCELTA_OBIETTIVI": "Ognuno sceglie sul telefono il suo obiettivo personale.",
+    "RAPPORTO": "Leggete sul telefono l'effetto delle proposte sul vostro reparto.",
+    "DISCUSSIONE": "Discutete: quale pacchetto conviene all'azienda? E a voi?",
+    "VOTO_PACCHETTO": "Votate in segreto un pacchetto sul telefono.",
+    "SECONDO_VOTO": "Nessuna maggioranza: sì o no al pacchetto più votato?",
+    "MOSSA_PRIVATA": "Mossa privata: per il vostro reparto o per l'azienda?",
+    "RISOLUZIONE": "Risultati del trimestre",
+    "DOMANDA": "C'è una spia nel direttivo?",
+    "NOMINA": "Chi è la spia? Fate un nome sul telefono.",
+    "BALLOTTAGGIO": "Ballottaggio",
+    "PUNTEGGIO": "Punteggi finali",
+    "LETTURA_MESSAGGI": "Tutti i messaggi della partita",
+    "FINE": "Fine della partita"
+  },
+  "proposte": {
+    "titolo": "All'ordine del giorno",
+    "pacchetti": "Pacchetti possibili (almeno {min} K, entro la cassa)",
+    "approvata": "approvata"
+  },
+  "voto": {
+    "hannoVotato": "Hanno votato",
+    "rivelati": "Ecco chi ha votato cosa",
+    "tempoScaduto": "tempo scaduto",
+    "approvato": "Approvato: {pacchetto}",
+    "principale": "Pacchetto più votato",
+    "alternativa": "Se vince il NO passa l'alternativa coperta: {n} proposte",
+    "si": "✔ SÌ",
+    "no": "✖ NO"
+  },
+  "mossa": {
+    "hannoScelto": "Hanno scelto"
+  },
+  "finale": {
+    "hannoRisposto": "Hanno risposto",
+    "hannoVotato": "Hanno votato",
+    "candidati": "Candidati",
+    "rivelazioneNomi": "I nomi, uno alla volta",
+    "risposte": "Le risposte",
+    "si": "✔ Sì, c'è una spia",
+    "no": "✖ No",
+    "nonVota": "non vota"
+  },
+  "punteggio": {
+    "classifica": "Classifica",
+    "spia": "SPIA",
+    "onesto": "onesto",
+    "obiettivo": "Obiettivo",
+    "carattere": {
+      "COOPERATIVO": "bot cooperativo",
+      "EGOISTA": "bot egoista",
+      "SPIA_PRUDENTE": "bot spia prudente",
+      "SPIA_AGGRESSIVA": "bot spia aggressiva"
+    }
+  },
+  "messaggi": {
+    "anonimo": "anonimo",
+    "segreto": "segreto inoltrato",
+    "falso": "manomesso",
+    "nessuno": "Nessun messaggio in questa partita."
+  },
+  "cronaca": "Ultime notizie"
+}

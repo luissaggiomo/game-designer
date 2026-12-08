@@ -2,7 +2,7 @@
  * Chi deve ancora agire (chiusura anticipata delle fasi, D-066) e opzione "bot spia: no" (D-080).
  */
 import { describe, expect, it } from "vitest";
-import { inAttesaDi } from "../src/attese.js";
+import { inAttesaDi, tenutiAdAgire } from "../src/attese.js";
 import { caricaAmbiente } from "../src/contenuti.js";
 import { applica } from "../src/motore.js";
 import { creaPartita } from "../src/partita.js";
@@ -94,5 +94,14 @@ describe("opzione idoneiSpia (D-080)", () => {
       expect(nessuno.partita.giocatori.every((g) => g.fazione.tipo === "ONESTO")).toBe(true);
     }
     expect(conSpie).toBeGreaterThan(100);
+  });
+});
+
+describe("tenutiAdAgire", () => {
+  it("nel voto tutti i membri; nelle fasi senza azione null", () => {
+    const e = creaPartita(persone(5), 4, ambiente);
+    if (!e.ok) throw new Error(e.errore);
+    expect(tenutiAdAgire(e.partita)).toHaveLength(5);
+    expect(tenutiAdAgire(avanza(e.partita))).toBeNull();
   });
 });

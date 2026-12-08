@@ -823,3 +823,10 @@ Modello di voce:
 - 2 · **Bot spia** (Luis): nella partita vera i bot non saranno spie; nelle **prove in solitario** Luis vuole i bot spia, a volte prudenti a volte aggressivi. Resta quindi l'opzione di D-065, **predefinita "sì"**: le spie si estraggono come sempre anche tra i bot, e il bot spia riceve a caso il profilo "spia prudente" o "spia aggressiva". Profili migliori per i bot: più avanti. 🟡 Regola dell'opzione "no" (proposta di Claude, da confermare): se la spia tocca a un bot, il ruolo passa a una persona onesta estratta a caso (il numero di spie resta quello estratto); se non ci sono persone a cui passarlo, la spia viene tolta.
 - 3 · **Comandi della partita** (avvio, bot, opzioni, Pausa, Avanti): li ha il **primo telefono** entrato ("capo partita") e, con gli stessi pulsanti, la **pagina TV** che ha creato la stanza.
 - Rif.: D-065, D-066, D-067 · Architettura §6.2, §7.4
+
+## D-081 — Schermata TV: stile "Sala del consiglio" e momenti di scena che fermano il tempo
+- Data: 2026-11-24 · Stato: ✅ provvisoria — **durate ⚖️ da tarare nelle prove**; stile rifinibile nella Fase 4
+- 1 · **Stile della TV** (alternative: Sala del consiglio · Notiziario aziendale · Essenziale). Scelta di Luis: **Sala del consiglio** — blu notte con dettagli oro, titoli eleganti, aria da consiglio di amministrazione serio; l'ironia arriva dai testi.
+- 2 · **Momenti di scena** (alternative: la fase successiva aspetta la TV · si va avanti subito). Scelta di Luis: **si aspetta la TV**. Quando la TV rivela qualcosa (le tre proposte una alla volta, i voti palesi, le risposte alla domanda, i nomi del finale uno alla volta) il timer della fase successiva parte solo a rivelazione finita, e i bot aspettano; il telefono dirà "Guarda la TV". Durate in config (sezione `server.scena`).
+- 3 · Promemoria (Luis, 24/11/2026): nella partita vera i bot **non** saranno spie; l'opzione "bot spia: sì" serve alle prove (D-080 punto 2). Prima delle partite vere andrà fissata a "no".
+- Rif.: GDD §7.2, §8.4, §15, §17.1 · STANDARD-GRAFICO.md · D-065, D-080

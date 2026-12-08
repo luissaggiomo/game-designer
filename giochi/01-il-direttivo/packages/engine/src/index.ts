@@ -17,7 +17,7 @@ export { valutaObiettivo, modello as modelloObiettivo, type EsitoTraguardo, type
 export type * from "./tipi.js";
 export type { Azione, AzioneGiocatore, AzioneSistema, Esito, Evento } from "./azioni.js";
 export { creaPartita, type NuovoGiocatore, type EsitoCreazione, type OpzioniPartita } from "./partita.js";
-export { inAttesaDi } from "./attese.js";
+export { inAttesaDi, tenutiAdAgire } from "./attese.js";
 export { applica } from "./motore.js";
 export { faseSuccessiva, descriviFase } from "./fasi.js";
 export { chiavePacchetto, pacchettiValidi, costoPacchetto } from "./votazioni.js";

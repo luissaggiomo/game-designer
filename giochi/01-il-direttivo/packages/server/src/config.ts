@@ -4,6 +4,7 @@
  */
 import datiConfig from "@il-direttivo/content/config.json" with { type: "json" };
 import type { Fase } from "@il-direttivo/engine";
+import type { ConfigScena } from "./scena.js";
 
 export type NomeFase = Fase["nome"];
 
@@ -16,6 +17,8 @@ export interface ConfigServer {
   oreScadenzaStanza: number;
   lunghezzaCodice: number;
   caratteriNome: number;
+  /** Momenti di scena (D-081). */
+  scena: ConfigScena;
 }
 
 const FASI_CON_TEMPO: NomeFase[] = [
@@ -36,6 +39,9 @@ export function controllaConfigServer(c: ConfigServer): string[] {
   if (!(c?.oreScadenzaStanza > 0)) problemi.push("server.oreScadenzaStanza deve essere positivo");
   if (!(Number.isInteger(c?.lunghezzaCodice) && c.lunghezzaCodice >= 4)) problemi.push("server.lunghezzaCodice: almeno 4");
   if (!(Number.isInteger(c?.caratteriNome) && c.caratteriNome > 0)) problemi.push("server.caratteriNome deve essere positivo");
+  for (const k of ["secondiPerProposta", "secondiVotiRivelati", "secondiPerNome"] as const) {
+    if (!(typeof c?.scena?.[k] === "number" && c.scena[k] >= 0)) problemi.push(`server.scena.${k}: serve un numero non negativo`);
+  }
   return problemi;
 }
 

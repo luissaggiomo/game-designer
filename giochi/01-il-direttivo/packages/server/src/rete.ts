@@ -20,6 +20,16 @@ import { Stanza, type AzioneDalTelefono, type Chi, type Comando, type Risposta }
 /** Lettere e cifre del codice stanza, senza quelle che si confondono (O/0, I/1, Architettura §6.2). */
 const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const CARTELLA_PAGINE = fileURLToPath(new URL("../pubblico/", import.meta.url));
+/** Schermata TV compilata (packages/client-tv, comando: corepack pnpm -F @il-direttivo/client-tv build). */
+const CARTELLA_TV = fileURLToPath(new URL("../../client-tv/dist/", import.meta.url));
+const TIPI: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+};
 
 export interface OpzioniServer {
   ambiente: Ambiente;
@@ -109,7 +119,21 @@ export function creaServer(o: OpzioniServer): ServerGioco {
     reply.type("text/html; charset=utf-8").send(await readFile(CARTELLA_PAGINE + file, "utf-8"));
 
   app.get("/", async (_req, reply) => reply.redirect("/tv"));
-  app.get("/tv", pagina("tv.html"));
+  // Schermata TV (Svelte). Se non è stata compilata, lo dice invece di mostrare una pagina vuota.
+  app.get("/tv", async (_req, reply) => reply.redirect("/tv/"));
+  app.get<{ Params: { "*": string } }>("/tv/*", async (req, reply) => {
+    const richiesto = req.params["*"] || "index.html";
+    // Solo file dentro la cartella della TV: niente "..".
+    if (richiesto.includes("..") || richiesto.includes("\\")) return reply.code(404).send("Non trovato");
+    try {
+      const dati = await readFile(CARTELLA_TV + richiesto);
+      const estensione = richiesto.slice(richiesto.lastIndexOf("."));
+      return reply.type(TIPI[estensione] ?? "application/octet-stream").send(dati);
+    } catch {
+      if (richiesto === "index.html") return reply.code(503).type("text/html; charset=utf-8").send("<p>Schermata TV non compilata: avvia il gioco con <b>corepack pnpm gioca</b>.</p>");
+      return reply.code(404).send("Non trovato");
+    }
+  });
   app.get("/p/:codice", pagina("telefono.html"));
   app.get("/p", pagina("telefono.html"));
   app.get("/info", async () => ({ indirizzo }));

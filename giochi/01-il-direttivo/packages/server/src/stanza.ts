@@ -15,6 +15,7 @@ import {
   descriviFase,
   eventiPer,
   inAttesaDi,
+  tenutiAdAgire,
   vista,
   vistaGiocatore,
   type Ambiente,
@@ -30,6 +31,7 @@ import {
 } from "@il-direttivo/engine";
 import { PROFILI, Robot, type Profilo } from "@il-direttivo/simulator/robot";
 import type { ConfigServer, Orologio } from "./config.js";
+import { secondiDiScena } from "./scena.js";
 
 /** Chi è collegato: la TV (con i comandi se ha il token della stanza) o un giocatore. */
 export type Chi = { tipo: "TV"; comandi: boolean } | { tipo: "GIOCATORE"; id: GiocatoreId };
@@ -66,10 +68,15 @@ export interface InfoStanza {
   /** Vero se questo dispositivo ha i comandi della partita. */
   sonoCapo: boolean;
   opzioni: { botSpie: boolean };
-  /** Timer della fase: scadenza (orario del server, ms) oppure tempo rimasto se in pausa; null = solo "Avanti". */
-  timer: { scadenza: number | null; rimanenteMs: number | null; inPausa: boolean; ora: number };
+  /**
+   * Timer della fase: scadenza (orario del server, ms) oppure tempo rimasto se in pausa; null = solo "Avanti".
+   * scenaFino: fine del momento di scena in corso (D-081), oppure scenaRimanenteMs se in pausa.
+   */
+  timer: { scadenza: number | null; rimanenteMs: number | null; inPausa: boolean; ora: number; scenaFino: number | null; scenaRimanenteMs: number | null };
   /** Chi deve ancora agire (null = fase senza azione per tutti). */
   inAttesaDi: GiocatoreId[] | null;
+  /** Chi è tenuto ad agire in questa fase (es. nel ballottaggio non i candidati). */
+  tenutiAdAgire: GiocatoreId[] | null;
   /** Carattere dei bot: solo a fine partita (D-065 punto 4), mai prima (rivelerebbe le spie). */
   carattereBot?: Partial<Record<GiocatoreId, Profilo["nome"]>>;
 }
@@ -118,6 +125,8 @@ export class Stanza {
   private scadenza: number | null = null;
   private rimanente: number | null = null;
   private inPausa = false;
+  private scenaFino: number | null = null;
+  private scenaRimanente: number | null = null;
   private annullaTimer: (() => void) | undefined;
   private annullaChiusura: (() => void) | undefined;
   /** Bot che devono ancora agire in questa fase, con il loro timer. */
@@ -214,6 +223,7 @@ export class Stanza {
         if (this.partita.fase.nome === "FINE") return { ok: false, errore: "La partita è finita" };
         this.inPausa = false;
         this.rimanente = null;
+        this.scenaRimanente = null;
         this.avanza();
         return { ok: true };
     }
@@ -290,12 +300,19 @@ export class Stanza {
     const p = this.partita!;
     this.informaBot(eventi);
     const secondi = this.secondiFase();
+    // Momento di scena (D-081): il tempo della fase parte quando la TV ha finito di rivelare.
+    const scena = secondiDiScena(eventi, this.o.config.scena);
+    const msScena = scena > 0 ? this.ms(scena) : 0;
+    this.scenaFino = msScena > 0 ? this.o.orologio.ora() + msScena : null;
+    this.scenaRimanente = null;
     this.rimanente = null;
-    this.scadenza = secondi === null ? null : this.o.orologio.ora() + this.ms(secondi);
+    this.scadenza = secondi === null ? null : this.o.orologio.ora() + msScena + this.ms(secondi);
     if (!this.inPausa) this.avviaTimer();
-    else if (this.scadenza !== null) {
-      this.rimanente = this.scadenza - this.o.orologio.ora();
+    else {
+      if (this.scadenza !== null) this.rimanente = this.scadenza - this.o.orologio.ora();
       this.scadenza = null;
+      if (this.scenaFino !== null) this.scenaRimanente = this.scenaFino - this.o.orologio.ora();
+      this.scenaFino = null;
     }
     // Ogni bot agisce una volta per fase, dopo un ritardo casuale (come nel simulatore).
     this.botInAttesa.clear();
@@ -309,6 +326,11 @@ export class Stanza {
     const nome = this.partita!.fase.nome;
     if (nome === "SCELTA_OBIETTIVI") return this.o.ambiente.config.obiettivi.secondiPerLaScelta;
     return this.o.config.secondiPerFase[nome] ?? null;
+  }
+
+  /** Millisecondi che mancano alla fine del momento di scena (0 se non c'è). */
+  private attesaScena(): number {
+    return this.scenaFino === null ? 0 : Math.max(0, this.scenaFino - this.o.orologio.ora());
   }
 
   private ms(secondi: number): number {
@@ -330,7 +352,7 @@ export class Stanza {
     const [min, max] = this.o.config.secondiRitardoBot;
     for (const [id, annulla] of this.botInAttesa) {
       if (annulla) continue;
-      const ritardo = this.ms(min + this.casualeServer.numero() * (max - min));
+      const ritardo = this.attesaScena() + this.ms(min + this.casualeServer.numero() * (max - min));
       this.botInAttesa.set(id, this.o.orologio.programma(ritardo, () => this.faiAgireBot(id)));
     }
   }
@@ -356,7 +378,7 @@ export class Stanza {
     if (this.inPausa || this.annullaChiusura || !this.partita) return;
     const attesi = inAttesaDi(this.partita);
     if (attesi === null || attesi.length > 0) return;
-    this.annullaChiusura = this.o.orologio.programma(this.ms(this.o.config.secondiChiusuraAnticipata), () => {
+    this.annullaChiusura = this.o.orologio.programma(this.attesaScena() + this.ms(this.o.config.secondiChiusuraAnticipata), () => {
       this.annullaChiusura = undefined;
       this.avanza();
     });
@@ -367,6 +389,9 @@ export class Stanza {
     this.inPausa = true;
     if (this.scadenza !== null) this.rimanente = Math.max(0, this.scadenza - this.o.orologio.ora());
     this.scadenza = null;
+    const scena = this.attesaScena();
+    this.scenaRimanente = scena > 0 ? scena : null;
+    this.scenaFino = null;
     this.annullaTimer?.();
     this.annullaTimer = undefined;
     this.annullaChiusura?.();
@@ -383,6 +408,8 @@ export class Stanza {
     this.inPausa = false;
     if (this.rimanente !== null) this.scadenza = this.o.orologio.ora() + this.rimanente;
     this.rimanente = null;
+    if (this.scenaRimanente !== null) this.scenaFino = this.o.orologio.ora() + this.scenaRimanente;
+    this.scenaRimanente = null;
     this.avviaTimer();
     this.programmaBot();
     this.controllaChiusuraAnticipata();
@@ -416,8 +443,16 @@ export class Stanza {
       ...(this.capo ? { capo: this.capo } : {}),
       sonoCapo: this.puoComandare(chi),
       opzioni: { ...this.opzioni },
-      timer: { scadenza: this.scadenza, rimanenteMs: this.rimanente, inPausa: this.inPausa, ora: this.o.orologio.ora() },
+      timer: {
+        scadenza: this.scadenza,
+        rimanenteMs: this.rimanente,
+        inPausa: this.inPausa,
+        ora: this.o.orologio.ora(),
+        scenaFino: this.attesaScena() > 0 ? this.scenaFino : null,
+        scenaRimanenteMs: this.scenaRimanente,
+      },
       inAttesaDi: p ? inAttesaDi(p) : null,
+      tenutiAdAgire: p ? tenutiAdAgire(p) : null,
       ...(p && FASI_FINE.has(p.fase.nome) ? { carattereBot: Object.fromEntries(this.carattere) } : {}),
     };
     // Un giocatore vede solo la propria vista: mai quella di un altro (regola 3).

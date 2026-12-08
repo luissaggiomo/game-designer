@@ -498,6 +498,7 @@ Nel tipo 1 il secondo gradino comprende il primo; nei tipi 2 e 3 i traguardi con
 ## 17. Cosa mostrano TV e telefono
 
 ### 17.1 TV (pubblico)
+✅ *(provvisorio — D-081)* Stile "Sala del consiglio" (blu notte, oro). Quando la TV rivela qualcosa (proposte una alla volta, voti palesi, risposte, nomi) il tempo della fase successiva parte a rivelazione finita.
 - QR code e lista dei giocatori collegati
 - Spiegazione delle regole
 - Corsa di mercato (azienda contro concorrenti)

@@ -18,6 +18,24 @@ La prima volta Windows può chiedere se Node.js può usare la rete: consentire l
 - [x] Con "I bot possono essere spie" acceso, in qualche partita a fine gioco un bot risulta SPIA_PRUDENTE o SPIA_AGGRESSIVA
 - [x] A fine partita la TV mostra punteggi, ruoli e carattere di ogni bot
 
+## Passo 2 · Schermata TV (Svelte, stile "Sala del consiglio", D-081)
+Avvio come sempre: `corepack pnpm gioca` (ora compila anche la schermata TV, qualche secondo in più).
+Ideale: guardare la TV (o il PC collegato via HDMI) da 3 metri.
+- [ ] Sala d'attesa: QR, codice grande, indirizzo per i telefoni, giocatori al tavolo con ⭐ per il capo partita
+- [ ] Con il mouse sulla pagina TV: «+ Bot», «− Bot», «I bot possono essere spie», «Avvia»
+- [ ] Testata: fase in corso e timer grande; negli ultimi 10 secondi il timer diventa giallo con ⚠
+- [ ] Inizio di ogni trimestre: le tre proposte compaiono **una alla volta**, il timer dice "Guardate qui" e parte dopo
+- [ ] Voto del pacchetto: in TV solo **chi** ha votato (✔), mai cosa; alla chiusura "Ecco chi ha votato cosa", raggruppato per pacchetto
+- [ ] Secondo voto: pacchetto più votato e "alternativa coperta: N proposte"; alla chiusura i SÌ (✔ verde) e i NO (✖ rosso)
+- [ ] Risultati: "N su M hanno giocato per l'azienda" in grande, poi effetti e concorrenti (a pagine se sono tanti)
+- [ ] Colonna destra: corsa di mercato con barre e numeri, cassa, direttivo con ✔ / … ; avviso fisso sulla spia in basso
+- [ ] Finale: risposte alla domanda in due colonne; nomi rivelati **uno alla volta** con il conteggio; candidati del ballottaggio in grande
+- [ ] Punteggi: classifica con posizione, ruolo (SPIA / onesto), carattere dei bot e obiettivo di ognuno
+- [ ] Lettura dei messaggi: i messaggi a pagine, con mittente vero anche per gli anonimi
+- [ ] Pausa / Riprendi / Avanti in basso a destra; spariscono se il mouse resta fermo, ricompaiono muovendolo
+- [ ] Ricaricando la pagina TV si torna nella stessa stanza
+- [ ] Tutto leggibile da 3 metri, niente testo tagliato
+
 ## Ingresso e collegamento
 - [ ] La TV mostra QR e codice stanza (4 caratteri, senza O/0, I/1) leggibili da 3 metri
 - [ ] iPhone (Safari, iOS 16.4+) entra inquadrando il QR

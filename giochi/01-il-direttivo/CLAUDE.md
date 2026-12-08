@@ -23,9 +23,11 @@
 | Simulazione veloce | `corepack pnpm simula -- --partite 100` |
 | **Avviare il server sul PC** (pagina TV + telefoni in Wi-Fi, D-067) | `corepack pnpm gioca` |
 | Server su un'altra porta, senza aprire il browser | `corepack pnpm gioca -- --porta 3001 --non-aprire` |
+| Anteprime della schermata TV (sviluppo): poi `/tv/?anteprima=N` | `corepack pnpm anteprime -- [seme] [bot]` |
 
 Il server scrive il registro di ogni partita in `packages/server/registri/` (non salvato in Git).
-Le pagine in `packages/server/pubblico/` sono **provvisorie** (passo 1): le sostituiscono le schermate Svelte.
+Schermata TV: `packages/client-tv` (Svelte, compilata in `dist/`, servita dal server su `/tv/`); testi in `packages/content/testi-tv.json`.
+La pagina telefono in `packages/server/pubblico/` è **provvisoria** (passo 1): la sostituisce la schermata Svelte del passo 3.
 
 Il report del simulatore esce in `packages/simulator/output/report.md` (non salvato in Git);
 i report da conservare si copiano in `docs/simulazioni/` con la data.

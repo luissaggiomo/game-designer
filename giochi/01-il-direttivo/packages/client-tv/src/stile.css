@@ -1,0 +1,72 @@
+/*
+ * Stile "Sala del consiglio" (D-081): blu notte, dettagli oro, titoli con grazie.
+ * Misure in vh (altezza dello schermo): si legge uguale su TV 1080p e su portatile.
+ * STANDARD-GRAFICO §1: testo principale ~4% dell'altezza, mai sotto ~2,5%; contrasto almeno 7:1;
+ * margini liberi ~5% per lato.
+ */
+:root {
+  --fondo: #0a1325;
+  --pannello: #12203a;
+  --pannello-chiaro: #1a2c4d;
+  --oro: #e2c26b;
+  --oro-scuro: #a8862f;
+  --testo: #f4f0e6;      /* su --fondo: contrasto ~16:1 */
+  --tenue: #c4bdab;      /* su --fondo: contrasto ~10:1 */
+  --positivo: #6fd6a3;
+  --negativo: #ff8f8a;
+  --attenzione: #f5c35a;
+
+  --t-titolo: 6vh;
+  --t-grande: 4.6vh;
+  --t-principale: 4.1vh;
+  --t-secondario: 2.9vh;
+  --t-minimo: 2.6vh;
+  --t-numero: 9vh;
+
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--fondo);
+  color: var(--testo);
+  font-family: var(--sans);
+  font-size: var(--t-principale);
+  overflow: hidden;
+}
+
+#app { height: 100%; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; }
+
+.oro { color: var(--oro); }
+.tenue { color: var(--tenue); }
+.secondario { font-size: var(--t-secondario); }
+
+.pannello {
+  background: var(--pannello);
+  border: 0.25vh solid var(--oro-scuro);
+  border-radius: 1.2vh;
+  padding: 2vh 2.4vh;
+}
+
+button {
+  font-family: var(--sans);
+  font-size: var(--t-minimo);
+  padding: 1vh 2vh;
+  border-radius: 0.8vh;
+  border: 0.2vh solid var(--oro);
+  background: var(--pannello-chiaro);
+  color: var(--testo);
+  cursor: pointer;
+}
+button:hover { background: var(--oro-scuro); }
+button.primario { background: var(--oro); color: var(--fondo); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

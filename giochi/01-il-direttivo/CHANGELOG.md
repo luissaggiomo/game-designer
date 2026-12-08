@@ -3,6 +3,19 @@
 Voci più recenti in alto. Categorie: **Design** (regole), **Aggiunto**, **Modificato**, **Corretto**, **Rimosso**.
 Versioni nel formato `0.FASE.N` finché il gioco non è completo.
 
+## 2026-11-24 — 0.3.2
+
+### Design
+- D-081 (scelte di Luis): stile della TV "Sala del consiglio"; **momenti di scena**: quando la TV rivela qualcosa (le tre proposte una alla volta, i voti palesi, le risposte alla domanda, i nomi del finale uno alla volta) il timer della fase successiva parte a rivelazione finita e i bot aspettano. Promemoria: nella partita vera i bot non saranno spie.
+
+### Aggiunto
+- **Schermata TV** (`packages/client-tv`, Svelte 5 + Vite, compilata per browser datati): sala d'attesa con QR e comandi; testata con fase e timer; pannello di ogni fase (proposte, pacchetti, chi ha votato, secondo voto con alternativa coperta, mossa privata, risultati, domanda, nomi, ballottaggio, classifica con ruoli e carattere dei bot, lettura dei messaggi); rivelazioni; colonna con corsa di mercato, cassa, direttivo e avviso fisso sulla spia; Pausa/Riprendi/Avanti che spariscono col mouse fermo. Testi in `content/testi-tv.json`.
+- Server: momenti di scena (`server.scena` in config), `tenutiAdAgire` nelle informazioni della stanza; la schermata TV servita su `/tv/` (la pagina TV provvisoria del passo 1 è eliminata).
+- Motore: `tenutiAdAgire` (chi deve agire nella fase; nel ballottaggio non i candidati).
+- Parametri della TV in config (`tv`: pagine, avviso del timer, comandi a scomparsa).
+- `corepack pnpm gioca` compila la TV prima di accendere il server; `corepack pnpm verifica` controlla e compila anche la TV; `corepack pnpm anteprime` per le foto di controllo.
+- Test: logica della TV; la schermata si disegna senza errori in ogni fase di partite registrate da 6 e 8 giocatori; momenti di scena nel server. 226 test.
+
 ## 2026-11-23 — 0.3.1
 
 ### Design
